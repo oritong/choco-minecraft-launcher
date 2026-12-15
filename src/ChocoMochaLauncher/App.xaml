@@ -1,0 +1,360 @@
+<Application x:Class="ChocoMochaLauncher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ChocoMochaLauncher.Controls">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/ChocoControls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Button" BasedOn="{StaticResource ChocoButton}" />
+            <Style TargetType="PasswordBox" BasedOn="{StaticResource ChocoPasswordBox}" />
+            <Style TargetType="ProgressBar" BasedOn="{StaticResource ChocoProgressBar}" />
+            <Style TargetType="Expander" BasedOn="{StaticResource ChocoExpander}" />
+            <Style TargetType="Slider" BasedOn="{StaticResource ChocoSlider}" />
+
+            <Color x:Key="Cream50">#FFFAF1</Color>
+            <Color x:Key="Cream100">#FBF2E3</Color>
+            <Color x:Key="Cream200">#F3E6D2</Color>
+            <Color x:Key="Cream300">#E9D8BE</Color>
+            <Color x:Key="Cream400">#DCC5A4</Color>
+            <Color x:Key="Cocoa900">#20130C</Color>
+            <Color x:Key="Cocoa800">#2E1D15</Color>
+            <Color x:Key="Cocoa700">#3F281C</Color>
+            <Color x:Key="Cocoa600">#553826</Color>
+            <Color x:Key="Cocoa500">#6F4C36</Color>
+            <Color x:Key="Cocoa400">#8F6A4A</Color>
+            <Color x:Key="Cocoa300">#AE8868</Color>
+            <Color x:Key="Cocoa200">#D6B99A</Color>
+            <Color x:Key="Cocoa100">#EBD9C2</Color>
+            <Color x:Key="Orange100">#FDEBD7</Color>
+            <Color x:Key="Orange200">#FDD9B4</Color>
+            <Color x:Key="Orange300">#FBBE7E</Color>
+            <Color x:Key="Orange400">#F7A24D</Color>
+            <Color x:Key="Orange500">#F08A24</Color>
+            <Color x:Key="Orange600">#D96B0F</Color>
+            <Color x:Key="Orange700">#9E4606</Color>
+            <Color x:Key="Success">#386933</Color>
+            <Color x:Key="SuccessSoft">#E3F0DF</Color>
+            <Color x:Key="Warning">#82550A</Color>
+            <Color x:Key="WarningSoft">#FFF0C8</Color>
+            <Color x:Key="Danger">#A83A28</Color>
+            <Color x:Key="Info">#2D556E</Color>
+            <Color x:Key="InfoSoft">#DFEEF6</Color>
+            <Color x:Key="TextPrimary">#24150E</Color>
+            <Color x:Key="TextSecondary">#5B3C27</Color>
+            <Color x:Key="TextTertiary">#705038</Color>
+            <Color x:Key="TextOnDark">#FFF7EC</Color>
+            <Color x:Key="ShadowWarm">#3A261A</Color>
+
+            <!-- Initial defaults; ThemeManager updates these dynamically for Light/Dark and Acrylic/Mica/Solid. -->
+            <SolidColorBrush x:Key="BrushWindowSolid" Color="{StaticResource Cream100}" />
+            <SolidColorBrush x:Key="BrushCanvasOverlay" Color="#8CFFF7EC" />
+            <SolidColorBrush x:Key="BrushCream50" Color="#C7FFFCF7" />
+            <SolidColorBrush x:Key="BrushCream100" Color="#94FFF6E9" />
+            <SolidColorBrush x:Key="BrushCream200" Color="#8CF0E0C9" />
+            <SolidColorBrush x:Key="BrushCream300" Color="#A8DCC4A3" />
+            <SolidColorBrush x:Key="BrushCream400" Color="#B8CFAF88" />
+            <SolidColorBrush x:Key="BrushCardBorder" Color="{StaticResource Cream300}" />
+            <SolidColorBrush x:Key="BrushHeroBorder" Color="#EED3B4" />
+            <SolidColorBrush x:Key="BrushInputBorder" Color="{StaticResource Cream300}" />
+            <SolidColorBrush x:Key="BrushPopupSurface" Color="#F0FFFBF4" />
+            <SolidColorBrush x:Key="BrushHeaderBar" Color="#3DFFFAF2" />
+            <SolidColorBrush x:Key="BrushHeaderDivider" Color="#57D9C09E" />
+            <SolidColorBrush x:Key="BrushSidebarDivider" Color="#4DFFF6EB" />
+            <SolidColorBrush x:Key="BrushSidebarTopSheen" Color="Transparent" />
+            <SolidColorBrush x:Key="BrushSidebarCardBorder" Color="#28FFF6E8" />
+            <SolidColorBrush x:Key="BrushSidebarAvatarBg" Color="#452E21" />
+            <SolidColorBrush x:Key="BrushCaptionForeground" Color="#4A3020" />
+            <SolidColorBrush x:Key="BrushCaptionForegroundHover" Color="#20130C" />
+            <SolidColorBrush x:Key="BrushCaptionHover" Color="#1733211A" />
+            <SolidColorBrush x:Key="BrushCaptionIconMuted" Color="#7D5B42" />
+            <SolidColorBrush x:Key="BrushCaptionIconActive" Color="#D96B0F" />
+            <SolidColorBrush x:Key="BrushTooltipBackground" Color="#EB261811" />
+            <SolidColorBrush x:Key="BrushToastBackground" Color="#EB2A1B14" />
+            <SolidColorBrush x:Key="BrushModalScrim" Color="#5721140E" />
+            <SolidColorBrush x:Key="BrushAvatarText" Color="#2E1D15" />
+            <SolidColorBrush x:Key="BrushAvatarRing" Color="#E0FFFFFF" />
+            <SolidColorBrush x:Key="BrushCheckGlyph" Color="#FFFCF7" />
+            <SolidColorBrush x:Key="BrushLogoTileLight" Color="#FFFAF1" />
+            <SolidColorBrush x:Key="BrushSliderTrack" Color="#6BC9AD89" />
+            <SolidColorBrush x:Key="BrushSliderThumb" Color="#FFFDFA" />
+            <SolidColorBrush x:Key="BrushAmbientOrbPrimary" Color="Transparent" />
+            <SolidColorBrush x:Key="BrushAmbientOrbSecondary" Color="Transparent" />
+            <SolidColorBrush x:Key="BrushAmbientOrbTertiary" Color="Transparent" />
+
+            <SolidColorBrush x:Key="BrushCocoa900" Color="{StaticResource Cocoa900}" />
+            <SolidColorBrush x:Key="BrushCocoa800" Color="{StaticResource Cocoa800}" />
+            <SolidColorBrush x:Key="BrushCocoa700" Color="{StaticResource Cocoa700}" />
+            <SolidColorBrush x:Key="BrushCocoa600" Color="{StaticResource Cocoa600}" />
+            <SolidColorBrush x:Key="BrushCocoa500" Color="{StaticResource Cocoa500}" />
+            <SolidColorBrush x:Key="BrushCocoa400" Color="{StaticResource Cocoa400}" />
+            <SolidColorBrush x:Key="BrushCocoa300" Color="{StaticResource Cocoa300}" />
+            <SolidColorBrush x:Key="BrushCocoa100" Color="{StaticResource Cocoa100}" />
+            <SolidColorBrush x:Key="BrushOrange100" Color="{StaticResource Orange100}" />
+            <SolidColorBrush x:Key="BrushOrange200" Color="{StaticResource Orange200}" />
+            <SolidColorBrush x:Key="BrushOrange300" Color="{StaticResource Orange300}" />
+            <SolidColorBrush x:Key="BrushOrange400" Color="{StaticResource Orange400}" />
+            <SolidColorBrush x:Key="BrushOrange500" Color="{StaticResource Orange500}" />
+            <SolidColorBrush x:Key="BrushOrange600" Color="{StaticResource Orange600}" />
+            <SolidColorBrush x:Key="BrushOrange700" Color="{StaticResource Orange700}" />
+            <LinearGradientBrush x:Key="BrushProgressIndeterminate" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="{StaticResource Orange300}" Offset="0" />
+                <GradientStop Color="{StaticResource Orange500}" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BrushSuccess" Color="{StaticResource Success}" />
+            <SolidColorBrush x:Key="BrushSuccessSoft" Color="{StaticResource SuccessSoft}" />
+            <SolidColorBrush x:Key="BrushWarning" Color="{StaticResource Warning}" />
+            <SolidColorBrush x:Key="BrushWarningSoft" Color="{StaticResource WarningSoft}" />
+            <SolidColorBrush x:Key="BrushDanger" Color="{StaticResource Danger}" />
+            <SolidColorBrush x:Key="BrushDangerFill" Color="#B83F2D" />
+            <SolidColorBrush x:Key="BrushInfo" Color="{StaticResource Info}" />
+            <SolidColorBrush x:Key="BrushInfoSoft" Color="{StaticResource InfoSoft}" />
+            <SolidColorBrush x:Key="BrushTextPrimary" Color="{StaticResource TextPrimary}" />
+            <SolidColorBrush x:Key="BrushTextSecondary" Color="{StaticResource TextSecondary}" />
+            <SolidColorBrush x:Key="BrushTextTertiary" Color="{StaticResource TextTertiary}" />
+            <SolidColorBrush x:Key="BrushTextOnDark" Color="{StaticResource TextOnDark}" />
+            <SolidColorBrush x:Key="BrushTextOnDarkSecondary" Color="#C7FFF6E8" />
+            <SolidColorBrush x:Key="BrushSidebarText" Color="#D6FFF6E8" />
+            <SolidColorBrush x:Key="BrushSidebarBrandSecondary" Color="#99FFF6E8" />
+            <SolidColorBrush x:Key="BrushSidebarHover" Color="#1FFFF6E8" />
+            <SolidColorBrush x:Key="BrushSidebarSubtle" Color="#14FFF6E8" />
+
+            <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#D1FCE0C4" Offset="0" />
+                <GradientStop Color="#D1FFF8EE" Offset="0.55" />
+                <GradientStop Color="#D1FDE4C9" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#F9AB59" Offset="0" />
+                <GradientStop Color="#EC8019" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BrushPrimaryBorder" Color="#66FFEDD6" />
+            <LinearGradientBrush x:Key="SidebarGradient" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#CC2D1D15" Offset="0" />
+                <GradientStop Color="#D620130E" Offset="1" />
+            </LinearGradientBrush>
+
+            <CornerRadius x:Key="RadiusSmall">8</CornerRadius>
+            <CornerRadius x:Key="RadiusMedium">12</CornerRadius>
+            <CornerRadius x:Key="RadiusLarge">16</CornerRadius>
+            <CornerRadius x:Key="RadiusHero">20</CornerRadius>
+            <DropShadowEffect x:Key="ShadowCard" Color="{StaticResource ShadowWarm}" BlurRadius="18" ShadowDepth="4" Opacity="0.065" Direction="270" />
+            <DropShadowEffect x:Key="ShadowSmall" Color="{StaticResource ShadowWarm}" BlurRadius="14" ShadowDepth="3" Opacity="0.075" Direction="270" />
+            <DropShadowEffect x:Key="ShadowMedium" Color="{StaticResource ShadowWarm}" BlurRadius="22" ShadowDepth="6" Opacity="0.14" Direction="270" />
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="Height" Value="44" />
+                <Setter Property="Padding" Value="20,0" />
+                <Setter Property="Foreground" Value="{DynamicResource BrushCocoa900}" />
+                <Setter Property="controls:Type.Role" Value="Body" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Background" Value="{DynamicResource PrimaryGradient}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BrushPrimaryBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5" Effect="{DynamicResource ShadowSmall}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="Opacity" Value="0.93" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Chrome" Property="Opacity" Value="0.88" />
+                                    <Setter TargetName="Chrome" Property="RenderTransform">
+                                        <Setter.Value><ScaleTransform ScaleX="0.98" ScaleY="0.98" /></Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{DynamicResource ShadowFocus}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Chrome" Property="Opacity" Value="0.46" />
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{x:Null}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Padding" Value="16,0" />
+                <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                <Setter Property="controls:Type.Role" Value="Body" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Background" Value="{DynamicResource BrushCream50}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BrushCardBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushSurfaceHover}" />
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BrushBorderHover}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushSurfacePressed}" />
+                                    <Setter TargetName="Chrome" Property="RenderTransform">
+                                        <Setter.Value><ScaleTransform ScaleX="0.98" ScaleY="0.98" /></Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{DynamicResource ShadowFocus}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Chrome" Property="Opacity" Value="0.48" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="NavigationButton" TargetType="Button">
+                <Setter Property="Height" Value="44" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="Margin" Value="0,2" />
+                <Setter Property="Foreground" Value="{DynamicResource BrushSidebarText}" />
+                <Setter Property="controls:Type.Role" Value="Body" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushSidebarHover}" />
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BrushSidebarCardBorder}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrushTextOnDark}" />
+                                </Trigger>
+                                <Trigger Property="Tag" Value="Selected">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource PrimaryGradient}" />
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BrushPrimaryBorder}" />
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{DynamicResource ShadowSmall}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrushCocoa900}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{DynamicResource ShadowFocus}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="WindowButton" TargetType="Button">
+                <Setter Property="Width" Value="46" />
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Foreground" Value="{DynamicResource BrushCaptionForeground}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="controls:Type.Role" Value="Body" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushCaptionHover}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrushCaptionForegroundHover}" />
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="Tag" Value="Close" />
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushDangerFill}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource BrushTextOnDark}" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="LauncherTextBox" TargetType="TextBox">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="TextAlignment" Value="Left" />
+                <Setter Property="controls:Type.Role" Value="Body" />
+                <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                <Setter Property="Background" Value="{DynamicResource BrushCream50}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BrushInputBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="SelectionBrush" Value="{DynamicResource BrushOrange200}" />
+                <Setter Property="CaretBrush" Value="{DynamicResource BrushOrange700}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                                <Grid>
+                                    <ScrollViewer x:Name="PART_ContentHost" Margin="-2,0,0,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <TextBlock x:Name="PlaceholderText" Text="{TemplateBinding Tag}" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource BrushTextTertiary}" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BrushCream400}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource BrushOrange500}" />
+                                    <Setter TargetName="Chrome" Property="Effect" Value="{DynamicResource ShadowFocus}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource BrushCream200}" />
+                                    <Setter TargetName="Chrome" Property="Opacity" Value="0.65" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="TextBox" BasedOn="{StaticResource LauncherTextBox}" />
+
+            <Style x:Key="CardBorder" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource BrushCream50}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BrushCardBorder}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="20" />
+                <Setter Property="Effect" Value="{DynamicResource ShadowCard}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

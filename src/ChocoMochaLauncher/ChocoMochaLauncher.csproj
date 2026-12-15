@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ChocoMochaLauncher</AssemblyName>
+    <RootNamespace>ChocoMochaLauncher</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\AppIcon.ico" />
+    <Resource Include="Assets\Blocks\Grass.png" />
+    <Resource Include="Assets\Blocks\CommandBlock.png" />
+    <Resource Include="Assets\Blocks\CobbleStone.png" />
+    <Resource Include="Assets\Blocks\GoldBlock.png" />
+    <Resource Include="Assets\Blocks\Anvil.png" />
+    <Resource Include="Assets\Blocks\NeoForge.png" />
+    <Resource Include="Assets\Blocks\Fabric.png" />
+    <Resource Include="Assets\Blocks\GrassPath.png" />
+    <Resource Include="Assets\Blocks\Egg.png" />
+    <EmbeddedResource Include="Assets\Launch\log4j2-1.7.xml" LogicalName="HMCL.log4j2-1.7.xml" />
+    <EmbeddedResource Include="Assets\Launch\log4j2-1.7-debug.xml" LogicalName="HMCL.log4j2-1.7-debug.xml" />
+    <EmbeddedResource Include="Assets\Launch\log4j2-1.12.xml" LogicalName="HMCL.log4j2-1.12.xml" />
+    <EmbeddedResource Include="Assets\Launch\log4j2-1.12-debug.xml" LogicalName="HMCL.log4j2-1.12-debug.xml" />
+    <EmbeddedResource Include="Assets\Launch\HMCLTransformerDiscoveryService-1.0.jar" LogicalName="HMCL.HMCLTransformerDiscoveryService-1.0.jar" />
+    <PackageReference Include="SkiaSharp" Version="4.153.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.153.1" />
+  </ItemGroup>
+</Project>

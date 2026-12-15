@@ -1,0 +1,274 @@
+<Window x:Class="ChocoMochaLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ChocoMochaLauncher.Controls"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Choco Mocha Launcher"
+        Icon="pack://application:,,,/ChocoMochaLauncher;component/Assets/AppIcon.ico"
+        Width="1280" Height="800" MinWidth="1024" MinHeight="640"
+        WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        Background="Transparent"
+        Foreground="{DynamicResource BrushTextPrimary}"
+        FontFamily="MiSans, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei UI" controls:Type.Role="Body"
+        TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <!-- WindowChrome keeps native frame/caption styles intact so DWM animations, snap and system backdrops all work. -->
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome x:Name="MainWindowChrome" CaptionHeight="40" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0,0,0,8192" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid ClipToBounds="True">
+        <!-- Layer 0: Optional SkiaSharp pre-blurred custom wallpaper spanning seamlessly beneath sidebar and canvas. -->
+        <Image x:Name="WallpaperLayer"
+               Stretch="UniformToFill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Visibility="Collapsed"
+               Opacity="0.42"
+               IsHitTestVisible="False"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+
+        <!-- Layer 1: Cached soft warm ambient glow mesh for frosted-glass depth even over flat desktops. -->
+        <Grid x:Name="AmbientGlowLayer" IsHitTestVisible="False" ClipToBounds="True">
+            <Grid.CacheMode>
+                <BitmapCache EnableClearType="False" RenderAtScale="0.5" />
+            </Grid.CacheMode>
+            <Ellipse Width="780" Height="780"
+                     HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-290,-180,0"
+                     Fill="{DynamicResource BrushAmbientOrbPrimary}" />
+            <Ellipse Width="640" Height="640"
+                     HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                     Margin="120,0,0,-260"
+                     Fill="{DynamicResource BrushAmbientOrbSecondary}" />
+            <Ellipse Width="520" Height="520"
+                     HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                     Margin="0,0,140,-180"
+                     Fill="{DynamicResource BrushAmbientOrbTertiary}" />
+        </Grid>
+
+        <!-- Layer 2: Subtle monochrome micro-grain tile to eliminate banding and give authentic glass tactility. -->
+        <Rectangle x:Name="NoiseOverlayLayer" IsHitTestVisible="False" Opacity="0.024" />
+
+        <!-- Layer 3: Seamless two-column shell (full-height frosted espresso sidebar + airy frosted content area). -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="236" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Full-height sidebar -->
+            <Grid Grid.Column="0" Background="{DynamicResource SidebarGradient}">
+                <Border Background="{DynamicResource BrushSidebarTopSheen}" IsHitTestVisible="False" />
+                <Border Width="1" HorizontalAlignment="Right" Background="{DynamicResource BrushSidebarDivider}" IsHitTestVisible="False" Panel.ZIndex="10" />
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="96" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="76" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="20,0,16,18" IsHitTestVisible="False">
+                        <Grid Width="32" Height="32" Margin="0,0,12,0">
+                            <Border Width="13" Height="13" Background="{DynamicResource BrushOrange400}" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="3" />
+                            <Border Width="13" Height="13" Background="{DynamicResource BrushOrange500}" HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="3" />
+                            <Border Width="13" Height="13" Background="{DynamicResource BrushOrange600}" HorizontalAlignment="Left" VerticalAlignment="Bottom" CornerRadius="3" />
+                            <Border Width="13" Height="13" Background="{DynamicResource BrushLogoTileLight}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="3" />
+                        </Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Choco" controls:Type.Role="H3" FontWeight="Bold" Foreground="{DynamicResource BrushTextOnDark}" />
+                            <TextBlock Text="MOCHA LAUNCHER" controls:Type.Role="Caption" FontWeight="SemiBold" Foreground="{DynamicResource BrushSidebarBrandSecondary}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Margin="12,8,12,12">
+                        <Button x:Name="NavHome" Style="{DynamicResource NavigationButton}" Tag="Selected" Click="HomeNav_Click" ToolTip="首页">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                    <Path Fill="Transparent" Data="M3 10.5L12 3L21 10.5M5.5 9.5V20H18.5V9.5M9.5 20V14H14.5V20" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="首页" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NavInstances" Style="{DynamicResource NavigationButton}" Click="InstancesNav_Click" ToolTip="实例">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                    <Path Fill="Transparent" Data="M3.75 3.75H10.25V10.25H3.75ZM13.75 3.75H20.25V10.25H13.75ZM3.75 13.75H10.25V20.25H3.75ZM13.75 13.75H20.25V20.25H13.75Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="实例" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NavDownloads" Style="{DynamicResource NavigationButton}" Click="DownloadsNav_Click" ToolTip="下载">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                    <Path Fill="Transparent" Data="M12 3V15M7 10L12 15L17 10M5 18V21H19V18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="下载" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NavAccounts" Style="{DynamicResource NavigationButton}" Click="AccountsNav_Click" ToolTip="账户">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                    <Path Fill="Transparent" Data="M4 21C4 17 7.6 14 12 14S20 17 20 21M12 11C14.2 11 16 9.2 16 7S14.2 3 12 3S8 4.8 8 7S9.8 11 12 11Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="账户" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NavSettings" Style="{DynamicResource NavigationButton}" Click="SettingsNav_Click" ToolTip="设置">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                    <Grid Width="24" Height="24">
+                                        <Path Fill="Transparent" Data="M3 6H21M3 12H21M3 18H21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        <Ellipse Width="5" Height="5" Margin="5.5,3.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <Ellipse Width="5" Height="5" Margin="14,9.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <Ellipse Width="5" Height="5" Margin="8,15.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Grid>
+                                </Viewbox>
+                                <TextBlock Text="设置" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <Button x:Name="NavAi" Grid.Row="2" Style="{DynamicResource NavigationButton}" Margin="12,4,12,12" Click="AiNav_Click" ToolTip="AI 接口预留">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Viewbox Width="20" Height="20" Margin="0,0,10,0" Stretch="Uniform">
+                                <Path Fill="Transparent" Data="M12 3L14 9L20 11L14 13L12 19L10 13L4 11L10 9L12 3ZM19 15L19.8 17.2L22 18L19.8 18.8L19 21L18.2 18.8L16 18L18.2 17.2L19 15Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Viewbox>
+                            <TextBlock Grid.Column="1" Text="AI 助手" VerticalAlignment="Center" />
+                            <Border Grid.Column="2" Background="{DynamicResource BrushSidebarHover}" BorderBrush="{DynamicResource BrushSidebarCardBorder}" BorderThickness="1" CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                <TextBlock Text="预留" controls:Type.Role="Small" Foreground="{DynamicResource BrushTextOnDarkSecondary}" />
+                            </Border>
+                        </Grid>
+                    </Button>
+
+                    <Border Grid.Row="3" Margin="12,0,12,12" Background="{DynamicResource BrushSidebarSubtle}" BorderBrush="{DynamicResource BrushSidebarCardBorder}" BorderThickness="1" CornerRadius="12" Padding="10,6">
+                        <Button x:Name="SidebarAccountButton" Style="{DynamicResource NavigationButton}" Padding="0" Margin="0" Height="48" Background="Transparent" BorderThickness="0" Click="AccountsNav_Click" ToolTip="账户状态：未登录">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="32" Height="32" CornerRadius="16" BorderBrush="{DynamicResource BrushLogoTileLight}" BorderThickness="1.5" ClipToBounds="True" Background="{DynamicResource BrushSidebarAvatarBg}" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                    <TextBlock x:Name="SidebarAvatarText" Text="C" controls:Type.Role="H3" FontWeight="Bold" Foreground="{DynamicResource BrushOrange300}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <TextBlock x:Name="SidebarAccountName" Text="未登录" controls:Type.Role="Body" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextOnDark}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="SidebarAccountStatus" Text="点击添加或管理离线账户" controls:Type.Role="Small" Foreground="{DynamicResource BrushTextOnDarkSecondary}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- Seamless frosted content area -->
+            <Grid Grid.Column="1" Background="{DynamicResource BrushCanvasOverlay}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="64" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Subtle top header tint spanning caption + page heading -->
+                <Border Grid.Row="0" Grid.RowSpan="2" Background="{DynamicResource BrushHeaderBar}" BorderBrush="{DynamicResource BrushHeaderDivider}" BorderThickness="0,0,0,1" IsHitTestVisible="False" />
+
+                <!-- Seamless caption controls -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="44" />
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="46" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="ThemeToggleButton" Grid.Column="1" Width="44" Style="{DynamicResource WindowButton}" ToolTip="切换到深色外观（烟熏可可）" Click="ThemeToggleButton_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Viewbox Width="16" Height="16" Stretch="Uniform">
+                            <Path x:Name="ThemeToggleIcon" Width="24" Height="24" Data="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79Z" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                        </Viewbox>
+                    </Button>
+                    <Button x:Name="DownloadTasksButton" Grid.Column="2" Style="{DynamicResource WindowButton}" ToolTip="下载任务" Click="DownloadTasksButton_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid Width="30" Height="30">
+                            <Path x:Name="DownloadTasksIcon" Data="M12 3V15M7 10L12 15L17 10M5 18V21H19V18" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Width="18" Height="18" Stretch="Uniform" RenderTransformOrigin="0.5,0.5">
+                                <Path.RenderTransform><TranslateTransform /></Path.RenderTransform>
+                            </Path>
+                            <Border x:Name="DownloadTasksBadge" Visibility="Collapsed" Background="{DynamicResource BrushOrange500}" CornerRadius="7" MinWidth="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,0,0" Padding="3,0">
+                                <TextBlock x:Name="DownloadTasksBadgeText" Text="0" controls:Type.Role="Caption" FontWeight="Bold" Foreground="{DynamicResource BrushCocoa900}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </Button>
+                    <Button Grid.Column="3" Style="{DynamicResource WindowButton}" ToolTip="最小化" Click="MinimizeButton_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Viewbox Width="12" Height="12" Stretch="Uniform">
+                            <Path Width="24" Height="24" Data="M5 12H19" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Viewbox>
+                    </Button>
+                    <Button x:Name="MaximizeButton" Grid.Column="4" Style="{DynamicResource WindowButton}" ToolTip="最大化" Click="MaximizeButton_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Viewbox Width="12" Height="12" Stretch="Uniform">
+                            <Path Width="24" Height="24" Data="M5.5 5.5H18.5V18.5H5.5Z" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                        </Viewbox>
+                    </Button>
+                    <Button Grid.Column="5" Style="{DynamicResource WindowButton}" Tag="Close" ToolTip="关闭" Click="CloseButton_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Viewbox Width="12" Height="12" Stretch="Uniform">
+                            <Path Width="24" Height="24" Data="M6 6L18 18M18 6L6 18" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Viewbox>
+                    </Button>
+                </Grid>
+
+                <!-- Page heading bar -->
+                <Grid Grid.Row="1" Margin="32,0,32,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="216" />
+                        <ColumnDefinition Width="44" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageTitle" Text="首页" controls:Type.Role="H1" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" />
+                        <TextBlock x:Name="PageSubtitle" Text="暖暖地，开一局。" controls:Type.Role="Small" Foreground="{DynamicResource BrushTextSecondary}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{DynamicResource SecondaryButton}" Height="36" Padding="14,0" HorizontalContentAlignment="Left" Click="SearchButton_Click" ToolTip="跳转到实例页并搜索">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Viewbox Width="15" Height="15" Margin="0,0,8,0" Stretch="Uniform" VerticalAlignment="Center">
+                                <Path Width="24" Height="24" Data="M11 19A8 8 0 1 0 11 3A8 8 0 1 0 11 19ZM21 21L16.65 16.65" Fill="Transparent" Stroke="{DynamicResource BrushTextSecondary}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Viewbox>
+                            <TextBlock Text="查找实例…" controls:Type.Role="Small" Foreground="{DynamicResource BrushTextSecondary}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="HeaderAccountButton" Grid.Column="3" Style="{DynamicResource HeaderAvatarButton}" HorizontalAlignment="Center" VerticalAlignment="Center" Click="AccountsNav_Click" ToolTip="账户">
+                        <TextBlock x:Name="HeaderAvatarText" Text="C" FontWeight="Bold" Foreground="{DynamicResource BrushAvatarText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+                </Grid>
+
+                <ContentControl x:Name="PageHost" Grid.Row="2" />
+            </Grid>
+        </Grid>
+
+        <!-- Layer 4: Modal scrim -->
+        <Border x:Name="ModalScrim" Background="{DynamicResource BrushModalScrim}" Visibility="Collapsed" IsHitTestVisible="True" />
+
+        <!-- Layer 5: Floating frosted toast -->
+        <Grid HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,24" IsHitTestVisible="True">
+            <Border x:Name="Toast" Background="{DynamicResource BrushToastBackground}" BorderBrush="{DynamicResource BrushInfo}" BorderThickness="3,0,0,0" CornerRadius="12" Padding="14,10,10,10" MaxWidth="380" Opacity="0" Visibility="Collapsed" Effect="{DynamicResource ShadowMedium}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="ToastText" Foreground="{DynamicResource BrushTextOnDark}" controls:Type.Role="Small" TextWrapping="Wrap" MaxWidth="316" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Width="24" Height="24" MinWidth="24" Padding="0" Margin="10,0,0,0" Style="{DynamicResource ChocoIconButton}" Foreground="{DynamicResource BrushTextOnDark}" Click="ToastCloseButton_Click" ToolTip="关闭提示" AutomationProperties.Name="关闭提示">
+                        <Viewbox Width="10" Height="10" Stretch="Uniform">
+                            <Path Width="24" Height="24" Data="M6 6L18 18M18 6L6 18" Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Viewbox>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

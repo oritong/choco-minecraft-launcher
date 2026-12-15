@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+artifacts/
+CMLConfig/
+versions/
+.choco/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+tmp_spec.txt
